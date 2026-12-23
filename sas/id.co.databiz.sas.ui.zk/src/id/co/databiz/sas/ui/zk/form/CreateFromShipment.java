@@ -94,7 +94,7 @@ public abstract class CreateFromShipment extends CreateFrom
 		String isSOTrxParam = isSOTrx ? "Y":"N";
 		
 		String sqlStmt = "SELECT r.M_RMA_ID, r.DocumentNo || '-' || r.Amt from M_RMA r "
-			+ "WHERE ISSOTRX=? AND r.DocStatus in ('CO', 'CL') " 
+			+ "WHERE ISSOTRX=? AND r.DocStatus in ('CO') " 
 			+ "AND r.C_BPartner_ID=? "
 			+ "AND r.M_RMA_ID in (SELECT rl.M_RMA_ID FROM M_RMALine rl "
 			+ "WHERE rl.M_RMA_ID=r.M_RMA_ID AND rl.QtyDelivered < rl.Qty " 
